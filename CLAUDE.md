@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+- `npm run dev` — dev server at http://localhost:3000
+- `npm run build` / `npm run start` — production build / serve
+- `npm run lint` — ESLint (flat config, runs plain `eslint`)
+- `npx tsc --noEmit` — type-check (no script defined for it)
+
+No test framework is configured, so there is no test command.
+
+## Architecture
+
+Next.js 16 App Router project (React 19, TypeScript strict, Tailwind CSS 4), still close to the `create-next-app` scaffold. All source is in `src/app/`:
+
+- `layout.tsx` — root layout. Loads Geist / Geist Mono via `next/font/google` and exposes them as CSS variables `--font-geist-sans` / `--font-geist-mono`. It types its props with the global `LayoutProps<"/">` helper (Next 16 typed routes) instead of a hand-written props type.
+- `page.tsx` — home page.
+- `globals.css` — Tailwind 4 is configured entirely in CSS (`@import "tailwindcss"` and `@theme inline`). There is no `tailwind.config` file. The `--background` / `--foreground` tokens switch on `prefers-color-scheme` and are mapped to the `bg-background` / `text-foreground` utilities.
+
+Other config:
+- Path alias `@/*` → `./src/*` (tsconfig).
+- ESLint extends `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript` (`eslint.config.mjs`).
+
+## Notes
+
+- Next 16 and React 19 differ from older versions, so check the current Next.js docs before using an API from memory.
+- The README is the unmodified create-next-app boilerplate.
