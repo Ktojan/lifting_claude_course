@@ -36,8 +36,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <header className="flex h-20 items-center justify-end gap-4 p-8 font-bold">
             <Suspense>
               <Show when="signed-out">
-                <SignInButton />
-                <SignUpButton />
+                <SignInButton mode="modal">
+                  <button
+                    type="button"
+                    className="cursor-pointer rounded-full border border-zinc-300 bg-white px-5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100"
+                  >
+                    Sign in
+                  </button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <button
+                    type="button"
+                    className="cursor-pointer rounded-full bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                  >
+                    Sign up
+                  </button>
+                </SignUpButton>
               </Show>
               <Show when="signed-in">
                 <UserButton />
