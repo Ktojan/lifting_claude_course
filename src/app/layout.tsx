@@ -7,8 +7,12 @@ import {
 } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+
+const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable)}
     >
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
@@ -37,20 +41,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense>
               <Show when="signed-out">
                 <SignInButton mode="modal">
-                  <button
-                    type="button"
-                    className="cursor-pointer rounded-full border border-zinc-300 bg-white px-5 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100"
+                  <Button
+                    variant="outline"
+                    className="h-auto cursor-pointer border-zinc-300 bg-white px-5 py-2 text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900"
                   >
                     Sign in
-                  </button>
+                  </Button>
                 </SignInButton>
                 <SignUpButton mode="modal">
-                  <button
-                    type="button"
-                    className="cursor-pointer rounded-full bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-                  >
+                  <Button className="h-auto cursor-pointer bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">
                     Sign up
-                  </button>
+                  </Button>
                 </SignUpButton>
               </Show>
               <Show when="signed-in">
