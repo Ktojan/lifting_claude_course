@@ -1,0 +1,87 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "69c47061-5d68-409f-a3b0-a8ee66f401b6",
+  "prevIds": [
+    "1b91ee47-0056-461a-8ca8-3a2ff9c3256a"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "sets"
+      ],
+      "writes": [
+        "s|tbl|public.sets",
+        "n|tbl|public.sets",
+        "e|tbl|public.sets",
+        "n|rel|public.sets",
+        "n|type|public.sets"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"sets\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"workout_exercise_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"set_number\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"reps\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"weight_kg\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"rpe\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"sets\",\"is_warmup\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"sets\",\"sets_workout_exercise_id_workout_exercises_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"sets\",\"sets_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"sets\",\"sets_workout_exercise_id_set_number_unique\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"sets\",\"sets_reps_positive\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"sets\",\"sets_weight_kg_non_negative\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"sets\",\"sets_rpe_range\"]"
+    }
+  ]
+}
