@@ -1,4 +1,14 @@
 import { auth } from "@clerk/nextjs/server";
+import { format, parseISO } from "date-fns";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { db } from "@/db";
 import { dayRange, parseDateParam, todayString } from "@/lib/date";
 import { DatePicker } from "./date-picker";
@@ -29,7 +39,7 @@ export default async function DashboardPage({
     },
   });
 
-  console.log('rows', rows);
+  const displayDate = format(parseISO(date), "do MMM yyyy");
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 pb-16">
@@ -39,31 +49,41 @@ export default async function DashboardPage({
       </div>
 
       {rows.length === 0 ? (
-        <p className="text-muted-foreground">No workouts logged on {date}.</p>
+        <p className="text-muted-foreground">
+          No workouts logged on {displayDate}.
+        </p>
       ) : (
         <ul className="flex flex-col gap-4">
           {rows.map((w) => (
-            <li key={w.id} className="rounded-lg border p-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-semibold">{w.name ?? "Untitled workout"} [{w.id}]</h2>
-                <span className="text-sm text-muted-foreground">
-                  {w.startedAt.toISOString().slice(11, 16)} UTC
-                  {w.completedAt
-                    ? ` – ${w.completedAt.toISOString().slice(11, 16)}`
-                    : ""}
-                </span>
-              </div>
-              {w.workoutExercises.length > 0 && (
-                <ol className="mt-3 list-decimal pl-5 text-sm">
-                  {w.workoutExercises.map((we) => (
-                    <li key={we.id}>{we.exercise?.name} ({we.exerciseId})</li>
-                  ))}
-                </ol>
-              )}
+            <li key={w.id}>
+              <Card>
+                <CardHeader>
+                  <CardTitle>{w.name ?? "Untitled workout"}</CardTitle>
+                  <CardDescription>
+                    {format(w.startedAt, "HH:mm")}
+                    {w.completedAt ? ` – ${format(w.completedAt, "HH:mm")}` : ""}
+                  </CardDescription>
+                </CardHeader>
+                {w.workoutExercises.length > 0 && (
+                  <CardContent className="flex flex-wrap gap-2">
+                    {w.workoutExercises.map((we) => (
+                      <Badge key={we.id} variant="secondary">
+                        {we.exercise?.name}
+                      </Badge>
+                    ))}
+                  </CardContent>
+                )}
+              </Card>
             </li>
           ))}
         </ul>
       )}
+
+      <div className="flex justify-center">
+        <Button size="lg" className="h-14 px-10 text-lg">
+          Log New Workout
+        </Button>
+      </div>
     </main>
   );
 }

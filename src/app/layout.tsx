@@ -6,6 +6,7 @@ import {
   UserButton,
 } from "@clerk/nextjs";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
@@ -37,27 +38,38 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
-          <header className="flex h-20 items-center justify-end gap-4 p-8 font-bold">
-            <Suspense>
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <Button
-                    variant="outline"
-                    className="h-auto cursor-pointer border-zinc-300 bg-white px-5 py-2 text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900"
-                  >
-                    Sign in
-                  </Button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <Button className="h-auto cursor-pointer bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">
-                    Sign up
-                  </Button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
-            </Suspense>
+          <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-indigo-100 bg-indigo-50 mb-12 px-6 md:px-8">
+            <Link
+              href="/"
+              className="text-2xl font-extrabold tracking-tight italic text-indigo-600 transition-colors hover:text-indigo-700"
+            >
+              Lifting{" "}
+              <span className="bg-gradient-to-r from-indigo-600 to-fuchsia-500 px-2 bg-clip-text text-transparent">
+                Claude
+              </span>
+            </Link>
+            <nav className="flex items-center gap-3">
+              <Suspense>
+                <Show when="signed-out">
+                  <SignInButton mode="modal">
+                    <Button
+                      variant="outline"
+                      className="cursor-pointer border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800"
+                    >
+                      Sign in
+                    </Button>
+                  </SignInButton>
+                  <SignUpButton mode="modal">
+                    <Button className="cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700">
+                      Sign up
+                    </Button>
+                  </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <UserButton />
+                </Show>
+              </Suspense>
+            </nav>
           </header>
           {children}
         </ClerkProvider>

@@ -1,24 +1,37 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { format, parseISO } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
+// Client-side glue only: shadcn's Popover/Calendar need an onSelect handler,
+// which a server component cannot pass.
 export function DatePicker({ value }: { value: string }) {
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const selected = parseISO(value);
 
   return (
-    <label className="flex items-center gap-2 text-sm font-medium">
-      Date
-      <input
-        type="date"
-        value={value}
-        onChange={(e) => {
-          // Cleared input yields "" — ignore it and keep the current date.
-          if (e.target.value) {
-            router.push(`/dashboard?date=${e.target.value}`);
-          }
-        }}
-        className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-      />
-    </label>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        {format(selected, "do MMM yyyy")}
+      </PopoverTrigger>
+      <PopoverContent className="w-auto p-0" align="end">
+        <Calendar
+          mode="single"
+          selected={selected}
+          defaultMonth={selected}
+          onSelect={(day) => {
+            // Deselecting yields undefined — keep the current date.
+            if (!day) return;
+            setOpen(false);
+            router.push(`/dashboard?date=${format(day, "yyyy-MM-dd")}`);
+          }}
+        />
+      </PopoverContent>
+    </Popover>
   );
 }
