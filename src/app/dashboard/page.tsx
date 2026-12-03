@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
-import { format, parseISO } from "date-fns";
+import { addDays, format, parseISO } from "date-fns";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,9 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { db } from "@/db";
+import { getWorkoutsForUserInRange } from "@/data/workouts";
 import { dayRange, parseDateParam, todayString } from "@/lib/date";
-import { DatePicker } from "./date-picker";
 
 export default async function DashboardPage({
   searchParams,
@@ -25,19 +25,10 @@ export default async function DashboardPage({
     todayString();
   const { start, end } = dayRange(date);
 
-  const rows = await db.query.workouts.findMany({
-    where: {
-      userId,
-      startedAt: { gte: start, lt: end },
-    },
-    orderBy: { startedAt: "asc" },
-    with: {
-      workoutExercises: {
-        orderBy: { order: "asc" },
-        with: { exercise: true },
-      },
-    },
-  });
+  const rows = await getWorkoutsForUserInRange(userId, start, end);
+
+  const prevDate = format(addDays(parseISO(date), -1), "yyyy-MM-dd");
+  const nextDate = format(addDays(parseISO(date), 1), "yyyy-MM-dd");
 
   const displayDate = format(parseISO(date), "do MMM yyyy");
 
@@ -45,7 +36,23 @@ export default async function DashboardPage({
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 pb-16">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <DatePicker value={date} />
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link href={`/dashboard?date=${prevDate}`} />}
+          >
+            Previous
+          </Button>
+          <span className="min-w-28 text-center font-medium">{displayDate}</span>
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link href={`/dashboard?date=${nextDate}`} />}
+          >
+            Next
+          </Button>
+        </div>
       </div>
 
       {rows.length === 0 ? (

@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `docs/ui.md` — UI standards: shadcn/ui components only (no custom components), and date formatting with date-fns (`1st Sep 2026`). Read this before touching anything UI-related.
 
+- `docs/data-fetching.md` — Data fetching standards: all fetching in Server Components only (no route handlers or client components), DB queries via Drizzle helpers in `/data` (no raw SQL), and users may only access their own data. Read this before writing any data access code.
+
 When you add a new file to `/docs`, list it here.
 
 ## Commands
