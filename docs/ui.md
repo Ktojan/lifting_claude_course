@@ -14,6 +14,11 @@ These standards apply to all UI code throughout the project.
 - Components generated into `src/components/ui/` by the shadcn CLI are the
   only components that live in the project. Don't hand-edit them to add new
   behaviour or create variants of your own.
+- **Exception:** a thin client component is allowed when a shadcn component
+  needs browser-side interactivity that a Server Component cannot provide
+  (e.g. a date picker composing shadcn `Popover` + `Calendar` with an `onSelect`
+  handler). It must be built only from shadcn components, contain no data
+  fetching, and stay as small as possible.
 - Raw HTML elements (`<main>`, `<h1>`, `<ul>`, etc.) may be used for page
   structure, but any interactive or visual control (buttons, inputs, date
   pickers, cards, dialogs, etc.) must come from shadcn.

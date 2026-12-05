@@ -3,7 +3,7 @@
 These rules apply to every piece of data fetching in the app. They are
 **incredibly important**. Do not deviate from them.
 
-## 1. ALL data fetching happens in Server Components
+## 1. Data fetching happens in Server Components
 
 - **Every read of data must be done in a Server Component.** No exceptions.
 - Do **NOT** fetch data via:
@@ -11,6 +11,10 @@ These rules apply to every piece of data fetching in the app. They are
   - Client components (`"use client"`), including `useEffect`, SWR, React
     Query, or `fetch` calls from the browser
   - Any other mechanism
+- Client components are still allowed for interactive UI (e.g. a calendar or
+  date picker, forms, toggles) as long as they **do not fetch data**. They
+  receive data as props and may change the URL (e.g. search params) so the
+  Server Component re-fetches.
 - A Server Component calls a helper function from `/data` directly, then passes
   the result down to child components as props.
 

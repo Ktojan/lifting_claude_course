@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { getWorkoutsForUserInRange } from "@/data/workouts";
 import { dayRange, parseDateParam, todayString } from "@/lib/date";
+import { DatePicker } from "./date-picker";
 
 export default async function DashboardPage({
   searchParams,
@@ -44,7 +45,7 @@ export default async function DashboardPage({
           >
             Previous
           </Button>
-          <span className="min-w-28 text-center font-medium">{displayDate}</span>
+          <DatePicker value={date} />
           <Button
             variant="outline"
             nativeButton={false}
