@@ -88,7 +88,7 @@ export default async function DashboardPage({
       )}
 
       <div className="flex justify-center">
-        <Button size="lg" className="h-14 px-10 text-lg">
+        <Button size="lg" className="h-14 px-10 text-lg" nativeButton={false} render={<Link href="/dashboard/workout/new" />}>
           Log New Workout
         </Button>
       </div>

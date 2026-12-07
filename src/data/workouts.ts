@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { workouts } from "@/db/schema";
 
 /**
  * Workouts (with their exercises) for a single user that started within the
@@ -22,4 +23,16 @@ export async function getWorkoutsForUserInRange(
       },
     },
   });
+}
+
+/** Creates a workout owned by `userId`. */
+export async function createWorkout(
+  userId: string,
+  data: { name: string; startedAt: Date },
+) {
+  const [workout] = await db
+    .insert(workouts)
+    .values({ userId, ...data })
+    .returning();
+  return workout;
 }
