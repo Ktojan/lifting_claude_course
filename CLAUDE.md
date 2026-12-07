@@ -10,6 +10,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `docs/data-fetching.md` — Data fetching standards: all fetching in Server Components only (no route handlers or client components), DB queries via Drizzle helpers in `/data` (no raw SQL), and users may only access their own data. Read this before writing any data access code.
 
+- `docs/auth.md` — Auth standards: Clerk is the only auth provider, session read server-side with `auth()`, every protected page/action checks `userId` before touching data. Read this before writing anything auth-related.
+- `docs/data-mutations.md` — Data mutation standards: all writes via Drizzle helpers in `src/data`, triggered only by server actions in collocated `actions.ts` files, with typed params (no `FormData`) validated by zod. Read this before writing any data mutation code.
+
 When you add a new file to `/docs`, list it here.
 
 ## Commands
