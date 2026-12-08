@@ -1,0 +1,2 @@
+Commit any changes in the current branch and provide a suitable commit message based on the code changes (of all commits in the branch, but keep brief, 10 words maximum).
+Then merge the current branch into the $1 and resolve any possible conflicts. Then create a new branch called $2

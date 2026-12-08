@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ClerkProvider>
           <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-indigo-100 bg-indigo-50 mb-12 px-6 md:px-8">
             <Link
-              href="/"
+              href="/dashboard"
               className="text-2xl font-extrabold tracking-tight italic text-indigo-600 transition-colors hover:text-indigo-700"
             >
               Lifting{" "}
